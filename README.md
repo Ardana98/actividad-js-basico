@@ -1,111 +1,113 @@
 # Soluciones de Problemas Fundamentales de JavaScript
-Este repositorio contiene las soluciones a dos problemas de programación fundamentales en JavaScript, enfocados en el uso de variables, sentencias condicionales, funciones y la lógica de control de flujo.
+Este repositorio contiene las soluciones a una serie de problemas de programación fundamentales en JavaScript, enfocados en el uso de variables, sentencias condicionales, funciones y la lógica de control de flujo. Cada problema ha sido resuelto con un enfoque en la claridad del código y la robustez de la lógica para manejar diversos escenarios, incluyendo casos de borde y validación de entradas.
 
 ## 📝 Descripción de los Problemas y Soluciones
 
-### Problema 1: Convertidor de Dólares a Pesos Chilenos (CLP)
+### Problema 1: Números Favorables en Juego de Azar
 
-**Objetivo:** Crear una función que convierta un monto en dólares (USD) a pesos chilenos (CLP), utilizando un tipo de cambio fijo de 745.
+**Objetivo:** Determinar si un número ingresado tiene "opciones de ganar" en un juego de azar, basándose en reglas específicas de rangos y valores fijos. La función debe validar que el número esté dentro del rango permitido del juego.
 
 **Requerimientos Clave:**
 
-La función debe aceptar solo montos numéricos válidos (permitiendo decimales para los centavos).
+El número debe ser mayor a 5 y menor a 15, O ser 70 O 55.
 
-Debe manejar casos de entrada incorrecta (ej. texto, valores nulos) devolviendo un mensaje de error claro.
+Validar que el número esté entre 1 y 100 (excluyendo 1).
 
-Debe asegurar que el monto no sea negativo.
+La función debe devolver un mensaje claro indicando si el número tiene opciones de ganar o no es favorable.
 
-El resultado en CLP debe ser redondeado a un número entero, ya que los pesos chilenos no usan centavos.
-
-**Archivo:** `js/problema-1.js`
+**Archivo:** `js/problema-1.js `
 
 **Conceptos JavaScript Demostrados:**
 
-Declaración de funciones con parámetros.
+Uso de operadores lógicos (&&, ||) para combinar múltiples condiciones.
 
-Uso de variables const y let con alcance local.
+Sentencias condicionales (if/else) para bifurcar la lógica.
 
-Sentencias condicionales if para el control de flujo y la validación de datos.
+Validación de rango de entrada.
 
-Uso de operadores lógicos (||) para combinar condiciones.
+### Problema 2: Verificación de Año Bisiesto
 
-Funciones de utilidad de JavaScript como isNaN() y typeof para validación.
+**Objetivo:** Desarrollar una función que determine si un año es bisiesto según las reglas del calendario Gregoriano, incluyendo validaciones robustas para la entrada.
 
-Operaciones aritméticas básicas.
+**Requerimientos Clave:**
 
-Métodos matemáticos (Math.round()) para formateo de números.
+Un año es bisiesto si es divisible entre 4 Y no divisible entre 100, O si es divisible entre 400.
 
-Retorno de valores (return) y mensajes de error.
-
-Formateo de salida para la consola con console.log() y plantillas literales (`).
-
-Formateo de números para un locale específico con .toLocaleString('es-CL').
-
-### Problema 2: Evaluación de Requisitos para Subsidio de Arriendo
-
-**Objetivo:** Desarrollar una función que evalúe si un postulante cumple con los criterios de elegibilidad para el "Subsidio de Arriendo de Vivienda" en Chile, según los requisitos definidos.
-
-**Requisitos del Subsidio (criterios):**
-
-Ser mayor de 18 años.
-
-Contar con cédula de identidad vigente.
-
-Acreditar ahorro mínimo de 4 UF.
-
-Pertenecer hasta el 70% más vulnerable de la población según el Registro Social de Hogares.
+Validar que el valor ingresado sea un número mayor o igual a cero. Si no es así, la función debe manejar el error sin realizar cálculos adicionales.
 
 **Archivo:** `js/problema-2.js `
 
 **Conceptos JavaScript Demostrados:**
 
-Declaración de funciones con múltiples parámetros.
+Uso del operador módulo (%) para verificar divisibilidad.
 
-Uso de variables const para definir umbrales y requisitos.
+Combinación compleja de operadores lógicos (&&, ||) con uso de paréntesis para definir la precedencia.
 
-Múltiples sentencias condicionales if para evaluar cada requisito de forma secuencial.
+Validación exhaustiva de tipos (typeof), valores (isNaN) y rangos.
 
-Uso del operador lógico "NO" (!) para negar condiciones booleanas.
+Manejo de casos de borde en las reglas de un año bisiesto.
 
-Retorno de objetos literales ({}) con múltiples propiedades (cumple, mensaje) para proporcionar resultados estructurados y detallados, indicando si el postulante cumple y, si no, el motivo.
+### Problema 3: Análisis de Set de Tenis
 
-Diseño de casos de prueba exhaustivos para verificar el cumplimiento y no cumplimiento de cada requisito, incluyendo casos de borde.
+**Objetivo:** Crear una función que determine el estado de un set de tenis (quién ganó, si sigue en juego o si el resultado es inválido) basándose en los juegos de cada jugador. Este problema incorpora reglas más complejas que requieren una lógica condicional detallada.
+
+**Requerimientos Clave:**
+
+Reglas de victoria: Ganar 6 juegos con 2 de ventaja, o llegar a 7 con 5 o 6 del rival.
+
+Manejar el tie-break (7-6).
+
+Identificar si el set aún no termina (ej. 5-5, 6-5).
+
+Detectar resultados inválidos (ej. 8-6, 7-3).
+
+Validar que los juegos sean números enteros no negativos.
+
+Archivo: js/problema-3.js
+
+**Conceptos JavaScript Demostrados:**
+
+Diseño de lógica condicional multi-etapa con anidamiento y encadenamiento de if/else if.
+
+Uso de funciones Math.abs() y Math.max() para simplificar cálculos.
+
+Retorno de objetos literales estructurados ({ estado: "...", mensaje: "..." }) para proporcionar resultados ricos y detallados.
+
+La importancia del orden de las comprobaciones en la lógica para asegurar la precisión.
+
+Validación de números enteros con Number.isInteger().
 
 ## 🚀 Cómo Ejecutar y Probar el Código
-Puedes probar estas soluciones de dos maneras:
+Puedes revisar y probar estas soluciones de dos maneras: la más sencilla es abriendo el archivo HTML proporcionado, o directamente desde la línea de comandos con Node.js.
 
-**1. Con Node.js**
+**1. Usando el Archivo HTML (para Revisión Rápida)**
 
-Asegúrate de tener Node.js instalado.
+Esta es la forma más directa de ver los resultados de todos los problemas sin necesidad de instalaciones adicionales.
+Abre el archivo index.html directamente en tu navegador web preferido . Puedes hacer doble clic en él o arrastrarlo a la ventana del navegador.
 
-Clona o descarga este repositorio.
+Una vez que la página cargue, abre las Herramientas de Desarrollador de tu navegador:
 
-Abre tu terminal y navega hasta la carpeta principal del proyecto (Actividad-js-basico).
+Windows/Linux: Presiona F12 o Ctrl + Shift + I.
+
+Mac: Presiona Cmd + Opt + I.
+
+Dirígete a la pestaña "Console" (Consola). Aquí verás la salida detallada de cada problema (Problema 1, Problema 2, Problema 3), incluyendo todos los ejemplos de uso y pruebas definidos en cada archivo JavaScript.
+
+**2. Con Node.js (Para Ejecución Directa de Scripts)**
+
+Si prefieres ejecutar los scripts directamente desde tu terminal y tienes Node.js instalado:
+
+Abre tu terminal o línea de comandos.
+
+Navega hasta la carpeta principal de tu proyecto (Actividad-js-basico). Por ejemplo:
 
 Bash
 cd [ruta_a_tu_carpeta]/Actividad-js-basico
-Ejecuta los archivos especificando la subcarpeta js:
+Ejecuta cada problema individualmente usando el comando node y la ruta al archivo JavaScript:
 
 Bash
 node js/problema-1.js
 node js/problema-2.js
-Los resultados se mostrarán en la terminal.
-
-**2. En la Consola del Navegador**
-
-Esta opción no requiere instalación adicional.
-
-Abre tu navegador (Chrome, Firefox, Safari, etc.).
-
-Abre las Herramientas de Desarrollador (presiona F12 o clic derecho > "Inspeccionar").
-
-Ve a la pestaña "Console" (Consola).
-
-Abre el archivo .js que quieres probar en un editor de texto.
-
-Copia todo el contenido del archivo.
-
-Pega el código directamente en la Consola del navegador y presiona Enter.
-
-Los resultados se mostrarán en la consola del navegador.
+node js/problema-3.js
+Los resultados de los console.log() de cada script se mostrarán en la terminal.
 
