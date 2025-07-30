@@ -1,52 +1,43 @@
-/**
- * Verifica si un número ingresado tiene "opciones de ganar" según las reglas del juego de azar.
- *
- * @param {number} numero - El número a verificar. Se asume que es un número entero.
- * @returns {string} El mensaje indicando si el número tiene opciones de ganar o no es favorable.
- */
-function verificarNumeroGanador(numero) {
-    // Primero, validamos que el número esté dentro del rango general del juego (mayor a 1 y <= 100).
-    // Si no está en este rango, automáticamente no es favorable para el juego.
-    if (numero <= 1 || numero > 100) {
-        return "El número ingresado no es favorable (fuera del rango del juego).";
+
+console.log("=====================================");
+console.log("         PROBLEMA 1: ARREGLO DOBLE   ");
+console.log("=====================================");
+
+function crearArregloDoble(n) {
+    // 1. Declara el arreglo a llenar 
+    let dobleDeN = [];
+
+    // 2. Verificar si n es un número válido y mayor que 0
+    // Si n es 0 o negativo, o no es un número, devolvemos un arreglo vacío
+    if (typeof n !== 'number' || n <= 0) {
+        console.warn("La función crearArregloDoble requiere un número positivo para 'n'.");
+        return dobleDeN;
     }
 
-    // Definimos las condiciones para "opciones de ganar"
-    // Condición 1: El número está entre 5 y 15 (excluyendo 5 y 15)
-    const esRangoFavorable = (numero > 5 && numero < 15);
+    // 3. El problema especifica que el primer elemento del arreglo es 1
+    dobleDeN.push(1); 
 
-    // Condición 2: El número es 70 o es 55
-    const esNumeroEspecificoFavorable = (numero === 70 || numero === 55);
+    // 4. Usamos un bucle para llenar el resto del arreglo (debe ejecutarse (n - 1) veces, porque ya se añadió el primer elemento).
+    for (let i = 1; i < n; i++) {
+        // dobleDeN.length - 1 nos da el índice del último elemento
+        let ultimoNumero = dobleDeN[dobleDeN.length - 1];
 
-    // Si cumple la Condición 1 O la Condición 2, tiene opciones de ganar.
-    if (esRangoFavorable || esNumeroEspecificoFavorable) {
-        return "El número ingresado tiene opciones de ganar";
-    } else {
-        // Si no cumple ninguna de las condiciones anteriores, no es favorable.
-        return "El número ingresado no es favorable";
+        // Calculamos el doble de ese número
+        let siguienteNumero = ultimoNumero * 2;
+
+        // Añadimos el nuevo número al final del arreglo
+        dobleDeN.push(siguienteNumero);
     }
+
+    // 5. Devolvemos el arreglo completo
+    return dobleDeN;
 }
 
-// --- Ejemplos de Uso y Pruebas ---
-console.log("--- Problema 1: Verificación de Números Ganadores ---");
+// --- Ejemplos de uso ---
 
-// Casos que DEBERÍAN TENER opciones de ganar
-console.log(`Número 6: "${verificarNumeroGanador(6)}"`);    // Esperado: "El número ingresado tiene opciones de ganar"
-console.log(`Número 10: "${verificarNumeroGanador(10)}"`);  // Esperado: "El número ingresado tiene opciones de ganar"
-console.log(`Número 14: "${verificarNumeroGanador(14)}"`);  // Esperado: "El número ingresado tiene opciones de ganar"
-console.log(`Número 55: "${verificarNumeroGanador(55)}"`);  // Esperado: "El número ingresado tiene opciones de ganar"
-console.log(`Número 70: "${verificarNumeroGanador(70)}"`);  // Esperado: "El número ingresado tiene opciones de ganar"
-
-// Casos que NO DEBERÍAN SER FAVORABLES (dentro del rango del juego)
-console.log(`Número 2: "${verificarNumeroGanador(2)}"`);    // Esperado: "El número ingresado no es favorable" (no > 5 ni 55/70)
-console.log(`Número 5: "${verificarNumeroGanador(5)}"`);    // Esperado: "El número ingresado no es favorable" (no > 5)
-console.log(`Número 15: "${verificarNumeroGanador(15)}"`);  // Esperado: "El número ingresado no es favorable" (no < 15)
-console.log(`Número 30: "${verificarNumeroGanador(30)}"`);  // Esperado: "El número ingresado no es favorable"
-console.log(`Número 99: "${verificarNumeroGanador(99)}"`);  // Esperado: "El número ingresado no es favorable"
-console.log(`Número 100: "${verificarNumeroGanador(100)}"`);// Esperado: "El número ingresado no es favorable"
-
-// Casos que NO DEBERÍAN SER FAVORABLES (fuera del rango del juego)
-console.log(`Número 1: "${verificarNumeroGanador(1)}"`);    // Esperado: "El número ingresado no es favorable (fuera del rango del juego)."
-console.log(`Número 0: "${verificarNumeroGanador(0)}"`);    // Esperado: "El número ingresado no es favorable (fuera del rango del juego)."
-console.log(`Número -5: "${verificarNumeroGanador(-5)}"`);  // Esperado: "El número ingresado no es favorable (fuera del rango del juego)."
-console.log(`Número 101: "${verificarNumeroGanador(101)}"`);// Esperado: "El número ingresado no es favorable (fuera del rango del juego)."
+console.log("Arreglo para n = 1:", crearArregloDoble(1)); // Debería ser: [1]
+console.log("Arreglo para n = 5:", crearArregloDoble(5)); // Debería ser: [1, 2, 4, 8, 16]
+console.log("Arreglo para n = 10:", crearArregloDoble(10)); // Debería ser: [1, 2, 4, 8, 16, 32, 64, 128, 256, 512]
+console.log("Arreglo para n = 0:", crearArregloDoble(0));   // Debería ser: [] (con una advertencia)
+console.log("Arreglo para n = -3:", crearArregloDoble(-3)); // Debería ser: [] (con una advertencia)
+console.log("Arreglo para n = 'abc':", crearArregloDoble('abc')); // Debería ser: [] (con una advertencia)
