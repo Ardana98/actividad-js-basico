@@ -1,4 +1,4 @@
-console.log("\n"); // Añade una línea vacía para más espacio
+console.log("\n"); 
 console.log("=====================================");
 console.log("         PROBLEMA 2: MAYOR NÚMERO    ");
 console.log("=====================================");
@@ -19,11 +19,11 @@ function obtenerNumeroMayor(arregloDeNumeros) {
         
     }
     // 2. **Inicializar la variable para el número más grande:**
-    //    Asumimos que el primer elemento del arreglo es el mayor hasta ahora.
-    //    Esto es seguro si ya validé que el arreglo no está vacío.
+    //    Asumimos que el primer elemento del array es el mayor hasta ahora.
+    //    Esto es seguro si ya validé que el array no está vacío.
     let mayorNumeroEncontrado = arregloDeNumeros[0];
 
-    // 3. **Recorrer el resto del arreglo usando un bucle 'for':**
+    // 3. **Recorrer el resto del array usando un bucle 'for':**
     //    Inicia desde el segundo elemento (índice 1), porque el primero ya se ha comparado.
     for (let i = 1; i < arregloDeNumeros.length; i++) {
         
@@ -34,7 +34,7 @@ function obtenerNumeroMayor(arregloDeNumeros) {
         }
     }
 
-    // 5. **Devolver el número más grande que encontramos después de revisar todo el arreglo:**
+    // 5. **Devolver el número más grande que encontramos después de revisar todo el array:**
     return mayorNumeroEncontrado;
 }
 

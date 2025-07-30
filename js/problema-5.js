@@ -24,7 +24,7 @@ function ordenarNumerosAscendentemente(arregloDeNumeros) {
     //    La función de comparación (a, b) => a - b es el truco para ordenar números ascendentemente.
     arregloCopia.sort((a, b) => a - b);
 
-    // 4. **Devolver el arreglo ya ordenado ascendentemente:**
+    // 4. **Devolver el array ya ordenado ascendentemente:**
     return arregloCopia;
 }
 

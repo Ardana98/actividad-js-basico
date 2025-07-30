@@ -1,14 +1,14 @@
 
 console.log("=====================================");
-console.log("         PROBLEMA 1: ARREGLO DOBLE   ");
+console.log("         PROBLEMA 1: ARRAY DOBLE   ");
 console.log("=====================================");
 
 function crearArregloDoble(n) {
-    // 1. Declara el arreglo a llenar 
+    // 1. Declara el array a llenar 
     let dobleDeN = [];
 
     // 2. Verificar si n es un número válido y mayor que 0
-    // Si n es 0 o negativo, o no es un número, devolvemos un arreglo vacío
+    // Si n es 0 o negativo, o no es un número, devolverá un array vacío
     if (typeof n !== 'number' || n <= 0) {
         console.warn("La función crearArregloDoble requiere un número positivo para 'n'.");
         return dobleDeN;
@@ -17,7 +17,7 @@ function crearArregloDoble(n) {
     // 3. El problema especifica que el primer elemento del arreglo es 1
     dobleDeN.push(1); 
 
-    // 4. Usamos un bucle para llenar el resto del arreglo (debe ejecutarse (n - 1) veces, porque ya se añadió el primer elemento).
+    // 4. Uso un bucle para llenar el resto del array (debe ejecutarse (n - 1) veces, porque ya se añadió el primer elemento).
     for (let i = 1; i < n; i++) {
         // dobleDeN.length - 1 nos da el índice del último elemento
         let ultimoNumero = dobleDeN[dobleDeN.length - 1];
@@ -25,11 +25,11 @@ function crearArregloDoble(n) {
         // Calculamos el doble de ese número
         let siguienteNumero = ultimoNumero * 2;
 
-        // Añadimos el nuevo número al final del arreglo
+        // Añadimos el nuevo número al final del array
         dobleDeN.push(siguienteNumero);
     }
 
-    // 5. Devolvemos el arreglo completo
+    // 5. Devuelve el array completo
     return dobleDeN;
 }
 

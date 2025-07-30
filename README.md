@@ -6,18 +6,18 @@ Este repositorio contiene las soluciones a una serie de problemas de programaci�
 
 ### Problema 1: Creación de Arreglo con Progresión Geométrica
 
-**Objetivo:** Crear una función que, dado un número `n`, genere un arreglo de esa longitud donde cada posición contenga el doble del valor anterior, comenzando con `1` en la primera posición.
+**Objetivo:** Crear una función que, dado un número `n`, genere un array de esa longitud donde cada posición contenga el doble del valor anterior, comenzando con `1` en la primera posición.
 
 **Requerimientos Clave:**
-* La función recibe un número `n` que determina el largo del arreglo.
-* El primer elemento del arreglo debe ser `1`.
+* La función recibe un número `n` que determina el largo del array.
+* El primer elemento del array debe ser `1`.
 * Cada elemento subsiguiente debe ser el doble del anterior.
 * La función debe manejar casos donde `n` no sea un número positivo.
 
 **Archivo:** `js/problema-1.js` 
 
 **Conceptos JavaScript Demostrados:**
-* Declaración e inicialización de arreglos (`[]`).
+* Declaración e inicialización de array (`[]`).
 * Uso del método `Array.prototype.push()` para añadir elementos a un arreglo.
 * Sentencias iterativas (`for` loop) para controlar el flujo y generar una secuencia.
 * Acceso al último elemento de un arreglo (`arreglo[arreglo.length - 1]`).
@@ -25,30 +25,30 @@ Este repositorio contiene las soluciones a una serie de problemas de programaci�
 
 ### Problema 2: Obtener el Mayor Número en un Arreglo
 
-**Objetivo:** Desarrollar una función que, dado un arreglo de 10 números, encuentre y devuelva el mayor número contenido en él.
+**Objetivo:** Desarrollar una función que, dado un array de 10 números, encuentre y devuelva el mayor número contenido en él.
 
 **Requerimientos Clave:**
-* La función recibe un arreglo de números como parámetro.
-* El arreglo de entrada se espera que tenga un largo de 10.
-* Debe recorrer el arreglo para comparar cada número y determinar el mayor.
-* Incluye validaciones para asegurar que la entrada sea un arreglo válido y tenga la longitud esperada.
+* La función recibe un array de números como parámetro.
+* El array de entrada se espera que tenga un largo de 10.
+* Debe recorrer el array para comparar cada número y determinar el mayor.
+* Incluye validaciones para asegurar que la entrada sea un array válido y tenga la longitud esperada.
 
 **Archivo:** `js/problema-2.js`
 
 **Conceptos JavaScript Demostrados:**
 * Inicialización de una variable para almacenar el valor máximo encontrado.
-* Recorrido de arreglos con sentencias iterativas (`for` loop).
+* Recorrido de arrays con sentencias iterativas (`for` loop).
 * Sentencias condicionales (`if`) para realizar comparaciones dentro del bucle.
 * Actualización de variables basada en condiciones.
 * Validación de entrada (`Array.isArray()`, `length`).
 
 ### Problema 3: Obtener Día de la Semana por Número
 
-**Objetivo:** Crear una función que, dado un arreglo de strings con los días de la semana, permita obtener un día específico si se recibe su número correspondiente (Ej: 1 = Lunes, 7 = Domingo).
+**Objetivo:** Crear una función que, dado un array de strings con los días de la semana, permita obtener un día específico si se recibe su número correspondiente (Ej: 1 = Lunes, 7 = Domingo).
 
 **Requerimientos Clave:**
 * La función recibe un número entero del 1 al 7.
-* Utiliza un arreglo predefinido de strings para los días de la semana.
+* Utiliza un array predefinido de strings para los días de la semana.
 * Realiza el mapeo entre el número recibido (base 1) y el índice del arreglo (base 0).
 * Incluye validación para asegurar que el número de entrada sea válido y esté dentro del rango correcto.
 
@@ -62,19 +62,19 @@ Este repositorio contiene las soluciones a una serie de problemas de programaci�
 
 ### Problema 4: Búsqueda de un Elemento en un Arreglo
 
-**Objetivo:** Desarrollar una función que permita buscar un número específico dentro de un arreglo de números.
+**Objetivo:** Desarrollar una función que permita buscar un número específico dentro de un array de números.
 
 **Requerimientos Clave:**
-* La función recibe un arreglo de números y el número a buscar.
-* El arreglo solo contendrá números y tendrá un largo máximo de 100.
+* La función recibe un array de números y el número a buscar.
+* El array solo contendrá números y tendrá un largo máximo de 100.
 * Debe devolver `true` si el elemento se encuentra y `false` en caso contrario.
 * La búsqueda debe ser eficiente, deteniéndose una vez que el elemento es encontrado.
-* Incluye validaciones para el arreglo (tipo, largo) y para el elemento a buscar (tipo).
+* Incluye validaciones para el array (tipo, largo) y para el elemento a buscar (tipo).
 
 **Archivo:** `js/problema-4.js`
 
 **Conceptos JavaScript Demostrados:**
-* Uso de bucles `for...of` para iterar sobre los valores de un arreglo.
+* Uso de bucles `for...of` para iterar sobre los valores de un array.
 * Sentencias condicionales (`if`) para comparar elementos.
 * Control de flujo mediante `return true` para salir de la función y del bucle inmediatamente al encontrar el elemento.
 * Devolución de un valor booleano (`true`/`false`) como resultado de la búsqueda.
@@ -85,17 +85,17 @@ Este repositorio contiene las soluciones a una serie de problemas de programaci�
 **Objetivo:** Crear una función que, dado un arreglo de números desordenados, los ordene de forma ascendente.
 
 **Requerimientos Clave:**
-* La función recibe un arreglo de números.
-* Debe devolver un nuevo arreglo con los números ordenados ascendentemente, sin modificar el arreglo original.
-* Incluye validaciones básicas para el arreglo de entrada.
+* La función recibe un arrayde números.
+* Debe devolver un nuevo array con los números ordenados ascendentemente, sin modificar el array original.
+* Incluye validaciones básicas para el array de entrada.
 
 **Archivo:** `js/problema-5.js`
 
 **Conceptos JavaScript Demostrados:**
 * Uso del método `Array.prototype.sort()` para ordenar arreglos.
 * Implementación de una **función de comparación personalizada** (`(a, b) => a - b`) para ordenar números correctamente (superando el comportamiento predeterminado alfabético de `sort()`).
-* Creación de una copia superficial de un arreglo (`[...arreglo]`) para evitar modificar el original (inmutabilidad).
-* Validación de tipo de arreglo y manejo de arreglos vacíos.
+* Creación de una copia superficial de un array (`[...arreglo]`) para evitar modificar el original (inmutabilidad).
+* Validación de tipo de array y manejo de arrays vacíos.
 
 ## 🚀 Cómo Ejecutar y Probar el Código
 

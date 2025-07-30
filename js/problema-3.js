@@ -4,7 +4,7 @@ console.log("         PROBLEMA 3: DÍA DE LA SEMANA");
 console.log("=====================================");
 
 function obtenerDia(n) {
-    // Definimos el arreglo de los días de la semana.
+    // Definimos el array de los días de la semana.
     const diasSemana = ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo'];
 
     // 1. **Validación del número de entrada 'n':**
@@ -19,8 +19,8 @@ function obtenerDia(n) {
     //    Ej: Si n es 1 (Lunes), index será 0. Si n es 7 (Domingo), index será 6.
     const indice = n - 1;
 
-    // 3. **Obtener y devolver el día del arreglo usando el índice calculado:**
-    //    Accedemos al elemento del arreglo 'diasSemana' en la posición 'indice'.
+    // 3. **Obtener y devolver el día del array usando el índice calculado:**
+    //    Accedemos al elemento del array 'diasSemana' en la posición 'indice'.
     return diasSemana[indice];
 }
 
