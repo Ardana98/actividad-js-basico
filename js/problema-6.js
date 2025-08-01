@@ -26,7 +26,7 @@ function ordenarNumerosAscendentemente(arregloDeNumeros) {
 // --- Ejemplos de uso ---
 console.log("\n");
 console.log("=====================================");
-console.log("         PROBLEMA 5: ORDENAR NÚMEROS ");
+console.log("         PROBLEMA 6: ORDENAR NÚMEROS ");
 console.log("=====================================");
 
 const numerosDesordenados1 = [5, 2, 8, 1, 9, 3, 7, 4, 6];

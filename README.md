@@ -85,12 +85,12 @@ Este repositorio contiene las soluciones a una serie de problemas de programaci�
 * La función recibe un número n.
 * El bucle debe ir de 1 a 12.
 * La salida debe mostrar el resultado de la multiplicación de forma legible en la consola.
-* Se incluye validación para asegurar que n sea un número entero positivo.
 
 **Archivo:** `js/problema-5.js`
 
 **Conceptos JavaScript Demostrados:**
 
+* Se incluye validación para asegurar que n sea un número entero positivo.
 * Uso de bucle for con un rango definido (1 a 12).
 * Uso de console.log() con plantillas de string (template literals) para un formato de salida claro.
 * Validación de entrada.

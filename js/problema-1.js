@@ -28,8 +28,6 @@ console.log("La sumatoria de 1 a 5 es:", sumarEnteros(5));      // Debería ser 
 console.log("La sumatoria de 1 a 10 es:", sumarEnteros(10));    // Debería ser 55
 console.log("La sumatoria de 1 a 99 es:", sumarEnteros(99));    // Debería ser 4950
 
-// --- Ejemplos con validación ---
-console.log("\nEjemplos con validación:");
 console.log("Con n = 0:", sumarEnteros(0));                    // Debería dar advertencia y 0
 console.log("Con n = 100:", sumarEnteros(100));                  // Debería dar advertencia y 0
 console.log("Con n = 4.5:", sumarEnteros(4.5));                  // Debería dar advertencia y 0
