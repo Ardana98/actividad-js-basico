@@ -1,49 +1,34 @@
-console.log("\n");
-console.log("=====================================");
-console.log("         PROBLEMA 4: BUSCAR ELEMENTO ");
-console.log("=====================================");
-
-function buscarNumero(cienNumeros, n) {
-    // 1. **Validaciones iniciales del array 'cienNumeros':**
-    //    Verificamos que sea un arreglo, que no esté vacío y que su largo no exceda 100.
-    if (!Array.isArray(cienNumeros) || cienNumeros.length === 0 || cienNumeros.length > 100) {
-        console.warn("Advertencia: 'buscarNumero' requiere un arreglo de números con un largo entre 1 y 100.");
-        return false; // Se indica que la búsqueda no pudo realizarse con éxito debido a una entrada inválida.
+function sumarPares(n) {
+   
+    if (typeof n !== 'number' || n <= 10 || n >= 1000 || !Number.isInteger(n)) {
+        console.warn(`El número ${n} es inválido. Por favor ingrese un entero mayor que 10 y menor que 1000.`);
+        return 0; 
     }
 
-    // 2. **Validación del elemento a buscar 'n':**
-    if (typeof n !== 'number') {
-        console.warn(`Advertencia: El elemento a buscar '${n}' debe ser un número.`);
-        return false; // Si lo que buscamos no es un número, no lo encontraremos en un array de números.
-    }
+    let sumatoriaTotal = 0;
 
-    // 3. **Recorrer el array usando un bucle 'for...of':**
-    //    'numero' tomará el valor de cada elemento del arreglo en cada iteración.
-    for (const numero of cienNumeros) {
-        // 4. **Comparar el número actual del array con el número que estamos buscando:**
-        if (numero === n) {
-            // 5. **Si se encuentra el elemento:**
-            return true; // Acá:  'return' no solo especifica el valor a devolver,sino que también detiene la ejecución del bucle y de la función en este punto.
+    
+    for (let i = 1; i <= n; i++) {
+        // En cada iteración, verificamos si el número es par
+        if (i % 2 === 0) {
+            // Si es par, lo sumamos al total
+            sumatoriaTotal += i;
         }
     }
 
-    // 6. **Si el bucle termina y el número no se encontró:**
-    //    Esto significa que hemos revisado todos los elementos del array,
-    //    y la condición 'numero === n' nunca fue verdadera.
-    //    Por lo tanto, el número no está en el array, y devolvemos 'false'.
-    return false;
+    return sumatoriaTotal;
 }
 
-// --- Ejemplos de uso---
+// --- Ejemplos de uso ---
+console.log("=====================================");
+console.log("  PROBLEMA 4: SUMATORIA DE PARES     ");
+console.log("=====================================");
+console.log("Sumatoria de pares hasta 20:", sumarPares(20)); // (2+4+6+8+10+12+14+16+18+20) = 110
+console.log("Sumatoria de pares hasta 50:", sumarPares(50)); // Debería ser 650
+console.log("Sumatoria de pares hasta 100:", sumarPares(100)); // Debería ser 2550
 
-const miArregloDeNumeros = [10, 25, 30, 45, 50, 65, 70, 85, 90, 100];
-const arregloGrande = Array.from({ length: 150 }, (_, i) => i + 1); // Crea un array de 1 a 150
-
-console.log("Buscar 45 en miArregloDeNumeros:", buscarNumero(miArregloDeNumeros, 45)); // Debería ser: true
-console.log("Buscar 99 en miArregloDeNumeros:", buscarNumero(miArregloDeNumeros, 99)); // Debería ser: false
-console.log("Buscar 10 en miArregloDeNumeros:", buscarNumero(miArregloDeNumeros, 10)); // Debería ser: true
-console.log("Buscar 100 en miArregloDeNumeros:", buscarNumero(miArregloDeNumeros, 100)); // Debería ser: true
-
-console.log("Buscar 'texto' en miArregloDeNumeros:", buscarNumero(miArregloDeNumeros, 'texto')); // Debería dar advertencia y false
-console.log("Buscar 50 en un arreglo vacío:", buscarNumero([], 50)); // Debería dar advertencia y false
-console.log("Buscar 50 en un arreglo demasiado grande:", buscarNumero(arregloGrande, 50)); // Debería dar advertencia y false
+// --- Ejemplos con validación ---
+console.log("\nEjemplos con validación:");
+console.log("Con n = 10:", sumarPares(10)); // Inválido (debe ser mayor que 10)
+console.log("Con n = 1000:", sumarPares(1000)); // Inválido (debe ser menor que 1000)
+console.log("Con n = 50.5:", sumarPares(50.5)); // Inválido

@@ -1,35 +1,29 @@
-console.log("\n");
-console.log("=====================================");
-console.log("         PROBLEMA 3: DÍA DE LA SEMANA");
-console.log("=====================================");
-
-function obtenerDia(n) {
-    // Definimos el array de los días de la semana.
-    const diasSemana = ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo'];
-
-    // 1. **Validación del número de entrada 'n':**
-    //    Verificamos si 'n' no es un número, o si está fuera del rango de 1 a 7.
-    if (typeof n !== 'number' || n < 1 || n > 7) {
-        console.warn(`Advertencia: El número proporcionado (${n}) para obtener el día no es válido. Debe ser un número entre 1 y 7.`);
-        return undefined; // Devolvemos undefined para indicar que no se pudo obtener un día válido.
+function contarRegresivamente(n) {
+    // 1. Validación: El número debe ser entero, mayor que 0 y menor que 100.
+    if (!Number.isInteger(n) || n < 1 || n >= 100) {
+        console.warn(`El número ${n} es inválido. Por favor, ingrese un entero entre 1 y 99.`);
+        return; // La función se detiene si la validación falla.
     }
 
-    // 2. **Calcular el índice correcto:**
-    //    Restamos 1 al número 'n' para convertirlo en un índice base 0.
-    //    Ej: Si n es 1 (Lunes), index será 0. Si n es 7 (Domingo), index será 6.
-    const indice = n - 1;
-
-    // 3. **Obtener y devolver el día del array usando el índice calculado:**
-    //    Accedemos al elemento del array 'diasSemana' en la posición 'indice'.
-    return diasSemana[indice];
+    // 2. Bucle 'for' para la cuenta regresiva
+    // El contador 'i' empieza en n, continua mientras 'i' sea mayor o igual a 1. Disminuyendo 'i' en 1 , en cada iteración.
+    for (let i = n; i >= 1; i--) {
+        // 3. Imprime el número actual en la consola.
+        console.log(i);
+    }
 }
 
-// --- Ejemplos de uso  ---
+// --- Ejemplos de uso ---
+console.log("=====================================");
+console.log("     PROBLEMA 3: CUENTA REGRESIVA    ");
+console.log("=====================================");
+console.log("Cuenta regresiva desde 5:");
+contarRegresivamente(5); // Imprime 5, 4, 3, 2, 1
 
-console.log("Día 1:", obtenerDia(1));  // Debería ser: lunes
-console.log("Día 3:", obtenerDia(3));  // Debería ser: miércoles
-console.log("Día 7:", obtenerDia(7));  // Debería ser: domingo
-console.log("Día 0:", obtenerDia(0));  // Debería dar advertencia y undefined
-console.log("Día 8:", obtenerDia(8));  // Debería dar advertencia y undefined
-console.log("Día 'hola':", obtenerDia('hola')); // Debería dar advertencia y undefined
-console.log("Día -2:", obtenerDia(-2)); // Debería dar advertencia y undefined
+console.log("\nCuenta regresiva desde 10:");
+contarRegresivamente(10); // Imprime 10, 9, 8, ..., 1
+
+console.log("\nEjemplos con validación:");// Deberían mostrar el mensaje de error
+contarRegresivamente(101);  
+contarRegresivamente(0);    
+contarRegresivamente(5.5);  

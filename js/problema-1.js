@@ -1,43 +1,36 @@
-
-console.log("=====================================");
-console.log("         PROBLEMA 1: ARRAY DOBLE   ");
-console.log("=====================================");
-
-function crearArregloDoble(n) {
-    // 1. Declara el array a llenar 
-    let dobleDeN = [];
-
-    // 2. Verificar si n es un número válido y mayor que 0
-    // Si n es 0 o negativo, o no es un número, devolverá un array vacío
-    if (typeof n !== 'number' || n <= 0) {
-        console.warn("La función crearArregloDoble requiere un número positivo para 'n'.");
-        return dobleDeN;
+function sumarEnteros(n) {
+    // 1. Validaciones : Verificar que 'n' sea un número, entero, menor que 100 y mayor que 0.
+    if (typeof n !== 'number' || n < 1 || n >= 100 || !Number.isInteger(n)) {
+        console.warn("Advertencia: La función necesita un número entero entre 1 y 99.");
+        return 0; // Devuelvo 0 si la entrada no es válida
     }
 
-    // 3. El problema especifica que el primer elemento del arreglo es 1
-    dobleDeN.push(1); 
+    // 2. Variables de la lógica
+    let sumatoriaTotal = 0;
 
-    // 4. Uso un bucle para llenar el resto del array (debe ejecutarse (n - 1) veces, porque ya se añadió el primer elemento).
-    for (let i = 1; i < n; i++) {
-        // dobleDeN.length - 1 nos da el índice del último elemento
-        let ultimoNumero = dobleDeN[dobleDeN.length - 1];
-
-        // Calculamos el doble de ese número
-        let siguienteNumero = ultimoNumero * 2;
-
-        // Añadimos el nuevo número al final del array
-        dobleDeN.push(siguienteNumero);
+    // 3. Bucle 'for' para calcular la sumatoria
+    //    - El contador 'i' empieza en 1.
+    //    - El bucle continúa mientras 'i' sea menor o igual a 'n'.
+    //    - 'i' se incrementa en 1 en cada iteración.
+    for (let i = 1; i <= n; i++) {
+        sumatoriaTotal += i;
     }
 
-    // 5. Devuelve el array completo
-    return dobleDeN;
+    // 4. Retorno del resultado
+    return sumatoriaTotal;
 }
 
 // --- Ejemplos de uso ---
+console.log("=====================================");
+console.log("       PROBLEMA 1: SUMATORIA         ");
+console.log("=====================================");
+console.log("La sumatoria de 1 a 5 es:", sumarEnteros(5));      // Debería ser 15
+console.log("La sumatoria de 1 a 10 es:", sumarEnteros(10));    // Debería ser 55
+console.log("La sumatoria de 1 a 99 es:", sumarEnteros(99));    // Debería ser 4950
 
-console.log("Arreglo para n = 1:", crearArregloDoble(1)); // Debería ser: [1]
-console.log("Arreglo para n = 5:", crearArregloDoble(5)); // Debería ser: [1, 2, 4, 8, 16]
-console.log("Arreglo para n = 10:", crearArregloDoble(10)); // Debería ser: [1, 2, 4, 8, 16, 32, 64, 128, 256, 512]
-console.log("Arreglo para n = 0:", crearArregloDoble(0));   // Debería ser: [] (con una advertencia)
-console.log("Arreglo para n = -3:", crearArregloDoble(-3)); // Debería ser: [] (con una advertencia)
-console.log("Arreglo para n = 'abc':", crearArregloDoble('abc')); // Debería ser: [] (con una advertencia)
+// --- Ejemplos con validación ---
+console.log("\nEjemplos con validación:");
+console.log("Con n = 0:", sumarEnteros(0));                    // Debería dar advertencia y 0
+console.log("Con n = 100:", sumarEnteros(100));                  // Debería dar advertencia y 0
+console.log("Con n = 4.5:", sumarEnteros(4.5));                  // Debería dar advertencia y 0
+console.log("Con n = 'texto':", sumarEnteros('texto'));       // Debería dar advertencia y 0

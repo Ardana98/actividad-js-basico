@@ -1,104 +1,120 @@
-# Soluciones de Problemas de Arreglos e Iteración en JavaScript
-
-Este repositorio contiene las soluciones a una serie de problemas de programación fundamentales en JavaScript, enfocados en el uso de **estructuras de tipo arreglo (Arrays)** y **sentencias iterativas (bucles)** para el control del flujo de algoritmos. Cada problema ha sido resuelto con un enfoque en la claridad del código y la robustez de la lógica para manejar diversos escenarios, incluyendo validación de entradas.
+# Soluciones de Problemas con Funciones en JavaScript
+Este repositorio contiene las soluciones a una serie de problemas de programación, enfocados en el uso de `funciones para la reutilización de código y la implementación de lógica fundamental en JavaScript.` Cada problema ha sido resuelto con un enfoque en la claridad y la robustez, utilizando estructuras de control de flujo como bucles y sentencias condicionales para manejar diversos escenarios.
 
 ## 📝 Descripción de los Problemas y Soluciones
 
-### Problema 1: Creación de Arreglo con Progresión Geométrica
+### Problema 1: Sumatoria de 1 hasta n
 
-**Objetivo:** Crear una función que, dado un número `n`, genere un array de esa longitud donde cada posición contenga el doble del valor anterior, comenzando con `1` en la primera posición.
+**Objetivo:** Construir una función que dado un número `n entero y menor que 100`, calcule la sumatoria de todos los números desde 1 hasta n.
 
 **Requerimientos Clave:**
-* La función recibe un número `n` que determina el largo del array.
-* El primer elemento del array debe ser `1`.
-* Cada elemento subsiguiente debe ser el doble del anterior.
-* La función debe manejar casos donde `n` no sea un número positivo.
 
-**Archivo:** `js/problema-1.js` 
+* La función recibe un número n.
+* Utiliza un bucle para iterar desde 1 hasta n y acumular la suma.
+* Incluye validaciones para asegurar que n sea un entero positivo y menor que 100.
+
+**Archivo:** `js/problema-1.js`
 
 **Conceptos JavaScript Demostrados:**
-* Declaración e inicialización de array (`[]`).
-* Uso del método `Array.prototype.push()` para añadir elementos a un arreglo.
-* Sentencias iterativas (`for` loop) para controlar el flujo y generar una secuencia.
-* Acceso al último elemento de un arreglo (`arreglo[arreglo.length - 1]`).
-* Validación de tipo (`typeof`) y rango de entrada.
+* Declaración de funciones y uso de parámetros.
+* Variables de acumulación (contadores y sumatorias).
+* Bucle for para realizar la iteración.
+* Validación de entrada (Number.isInteger, typeof) y manejo de casos de borde.
 
-### Problema 2: Obtener el Mayor Número en un Arreglo
+### Problema 2: Número Primo
 
-**Objetivo:** Desarrollar una función que, dado un array de 10 números, encuentre y devuelva el mayor número contenido en él.
+**Objetivo:** Construir una función que determine si un número es primo o no.
 
 **Requerimientos Clave:**
-* La función recibe un array de números como parámetro.
-* El array de entrada se espera que tenga un largo de 10.
-* Debe recorrer el array para comparar cada número y determinar el mayor.
-* Incluye validaciones para asegurar que la entrada sea un array válido y tenga la longitud esperada.
+* Un número es primo si solo es divisible por 1 y por sí mismo.
+* La función recibe un número n.
+* Debe devolver si el número es primo o no.
+* Incluye manejo para casos especiales como 0, 1 y números negativos.
 
 **Archivo:** `js/problema-2.js`
 
 **Conceptos JavaScript Demostrados:**
-* Inicialización de una variable para almacenar el valor máximo encontrado.
-* Recorrido de arrays con sentencias iterativas (`for` loop).
-* Sentencias condicionales (`if`) para realizar comparaciones dentro del bucle.
-* Actualización de variables basada en condiciones.
-* Validación de entrada (`Array.isArray()`, `length`).
+* Bucle for para iterar a través de posibles divisores.
+* Sentencia condicional (if) y el operador de módulo (%) para verificar la divisibilidad.
+* Uso de return para salir de la función de forma temprana al encontrar un divisor.
+* Lógica de casos especiales.
 
-### Problema 3: Obtener Día de la Semana por Número
+## Problema 3: Cuenta Regresiva
 
-**Objetivo:** Crear una función que, dado un array de strings con los días de la semana, permita obtener un día específico si se recibe su número correspondiente (Ej: 1 = Lunes, 7 = Domingo).
+**Objetivo:** Crear una función que dado un número n entero y menor que 100, imprima la cuenta regresiva desde n hasta 1.
 
 **Requerimientos Clave:**
-* La función recibe un número entero del 1 al 7.
-* Utiliza un array predefinido de strings para los días de la semana.
-* Realiza el mapeo entre el número recibido (base 1) y el índice del arreglo (base 0).
-* Incluye validación para asegurar que el número de entrada sea válido y esté dentro del rango correcto.
+* La función recibe un número n.
+* La salida debe ser impresa en la consola, un número por línea.
+* El bucle debe ir en orden descendente.
+* Incluye validación para el número de entrada.
 
 **Archivo:** `js/problema-3.js`
 
 **Conceptos JavaScript Demostrados:**
-* Uso de arreglos (`const diasSemana = [...]`) para almacenar datos relacionados.
-* Acceso directo a elementos de un arreglo por su índice (`arreglo[indice]`).
-* Transformación de datos (número base 1 a índice base 0) para acceder a la posición correcta.
-* Validación de rango numérico y tipo de entrada.
 
-### Problema 4: Búsqueda de un Elemento en un Arreglo
+* Uso de bucle for con un contador decreciente (i--).
+* Uso de console.log() para imprimir la salida dentro del bucle.
+* Validación de entrada y uso de return para detener la función en caso de error.
 
-**Objetivo:** Desarrollar una función que permita buscar un número específico dentro de un array de números.
+### Problema 4: Sumatoria de Números Pares
+
+**Objetivo:** Construir una función que dado un número n entero, mayor que 10 y menor que 1000, calcule la sumatoria de todos los números pares contenidos en ese rango.
 
 **Requerimientos Clave:**
-* La función recibe un array de números y el número a buscar.
-* El array solo contendrá números y tendrá un largo máximo de 100.
-* Debe devolver `true` si el elemento se encuentra y `false` en caso contrario.
-* La búsqueda debe ser eficiente, deteniéndose una vez que el elemento es encontrado.
-* Incluye validaciones para el array (tipo, largo) y para el elemento a buscar (tipo).
+
+* La función recibe un número n.
+* La sumatoria debe incluir solo los números que son pares.
+* Utiliza un bucle para recorrer los números y una condición para identificar los pares.
+* Incluye validación para el número de entrada.
 
 **Archivo:** `js/problema-4.js`
 
 **Conceptos JavaScript Demostrados:**
-* Uso de bucles `for...of` para iterar sobre los valores de un array.
-* Sentencias condicionales (`if`) para comparar elementos.
-* Control de flujo mediante `return true` para salir de la función y del bucle inmediatamente al encontrar el elemento.
-* Devolución de un valor booleano (`true`/`false`) como resultado de la búsqueda.
-* Validación de parámetros y manejo de casos de borde.
 
-### Problema 5: Ordenamiento Ascendente de un Arreglo de Números
+* Combinación de bucle for y sentencia condicional if.
+* Uso del operador de módulo (%) para comprobar la paridad de un número.
+* Variables de acumulación para la sumatoria.
 
-**Objetivo:** Crear una función que, dado un arreglo de números desordenados, los ordene de forma ascendente.
+## Problema 5: Tabla de Multiplicar
+
+**Objetivo:** Crear una función que, dado un número n, imprima la tabla de multiplicar de dicho número hasta el 12.
 
 **Requerimientos Clave:**
-* La función recibe un arrayde números.
-* Debe devolver un nuevo array con los números ordenados ascendentemente, sin modificar el array original.
-* Incluye validaciones básicas para el array de entrada.
+
+* La función recibe un número n.
+* El bucle debe ir de 1 a 12.
+* La salida debe mostrar el resultado de la multiplicación de forma legible en la consola.
+* Se incluye validación para asegurar que n sea un número entero positivo.
 
 **Archivo:** `js/problema-5.js`
 
 **Conceptos JavaScript Demostrados:**
-* Uso del método `Array.prototype.sort()` para ordenar arreglos.
-* Implementación de una **función de comparación personalizada** (`(a, b) => a - b`) para ordenar números correctamente (superando el comportamiento predeterminado alfabético de `sort()`).
-* Creación de una copia superficial de un array (`[...arreglo]`) para evitar modificar el original (inmutabilidad).
-* Validación de tipo de array y manejo de arrays vacíos.
+
+* Uso de bucle for con un rango definido (1 a 12).
+* Uso de console.log() con plantillas de string (template literals) para un formato de salida claro.
+* Validación de entrada.
+
+### Problema 6: Ordenamiento Ascendente de un Arreglo de Números
+
+**Objetivo:** Crear un programa que, dado un arreglo de números desordenados, los ordene de forma ascendente.
+
+**Requerimientos Clave:**
+
+* La función recibe un arreglo de números.
+* Debe devolver un nuevo arreglo con los números ordenados ascendentemente, sin modificar el arreglo original.
+* Incluye validaciones básicas para el arreglo de entrada.
+
+**Archivo:** `js/problema-6.js`
+
+**Conceptos JavaScript Demostrados:**
+
+* Uso del método Array.prototype.sort() para ordenar arreglos.
+* Implementación de una función de comparación personalizada ((a, b) => a - b) para ordenar números correctamente.
+* Creación de una copia superficial de un array ([...arreglo]) para evitar modificar el original (inmutabilidad).
+* Validación de tipo de array (Array.isArray()) y manejo de arrays vacíos.
 
 ## 🚀 Cómo Ejecutar y Probar el Código
-
 Puedes revisar y probar estas soluciones directamente desde la consola de tu navegador o usando Node.js.
 
 **1. Usando un Archivo HTML (para Revisión Rápida)**
@@ -118,7 +134,7 @@ Si prefieres ejecutar los scripts directamente desde tu terminal y tienes Node.j
 1.  Abre tu terminal o línea de comandos.
 2.  Navega hasta la carpeta principal de tu proyecto. Por ejemplo:
     ```bash
-    cd [ruta_a_tu_carpeta]/Actividad JavaScript: Arreglos y Bucles
+    cd [ruta_a_tu_carpeta]/Actividad.js-basico
     ```
 3.  Ejecuta cada problema individualmente usando el comando `node` y la ruta al archivo JavaScript:
     ```bash
@@ -127,6 +143,9 @@ Si prefieres ejecutar los scripts directamente desde tu terminal y tienes Node.j
     node js/problema-3.js
     node js/problema-4.js
     node js/problema-5.js
+    node js/problema-6.js
     ```
 
 Los resultados de los `console.log()` de cada script se mostrarán directamente en la terminal.
+
+
